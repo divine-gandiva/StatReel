@@ -35,6 +35,7 @@ interface PreviewStageProps {
   onChange: (updater: (prev: StudioState) => StudioState) => void;
   isPro: boolean;
   onOpenUpgrade: () => void;
+  onNavigateLegal: (path: string) => void;
 }
 
 const TEMPLATE_LABELS: Record<TemplateId, string> = {
@@ -70,6 +71,7 @@ export function PreviewStage({
   onChange,
   isPro,
   onOpenUpgrade,
+  onNavigateLegal,
 }: PreviewStageProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -97,7 +99,9 @@ export function PreviewStage({
     let mounted = true;
     checkMp4ExportSupport().then((res) => {
       if (mounted && !res.supported) {
-        setSupportWarning(res.reason || 'MP4 export requires a WebCodecs-compatible browser.');
+        setSupportWarning(
+          'MP4 export needs desktop Chrome, Edge, or Safari with WebCodecs — you can still edit & preview here.'
+        );
       }
     });
     return () => {
@@ -609,13 +613,131 @@ export function PreviewStage({
               <span className="mx-1 text-slate-400">/</span>
               <span>{state.durationSec.toFixed(2)}s</span>
             </div>
+
+            {/* Subtle Shareable Legal Links — Zero Extra Vertical Height */}
+            <div className="ml-2 hidden items-center gap-2 border-l border-slate-200 pl-3 text-[11px] text-slate-400 2xl:flex">
+              <a
+                href="/terms"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateLegal('/terms');
+                }}
+                className="transition hover:text-slate-700"
+              >
+                Terms
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href="/privacy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateLegal('/privacy');
+                }}
+                className="transition hover:text-slate-700"
+              >
+                Privacy
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href="/refunds"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateLegal('/refunds');
+                }}
+                className="transition hover:text-slate-700"
+              >
+                Refunds
+              </a>
+            </div>
           </div>
 
-          {/* Right: Local Engine Note + Energetic Vermilion Export CTA */}
-          <div className="flex items-center gap-3">
-            <span className="hidden text-xs text-slate-500 xl:inline">
-              Local WebCodecs H.264 · Space to play
-            </span>
+          {/* Right: Free-Tier 1080p Nudge / Pro Engine Note + Energetic Vermilion Export CTA */}
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            {isPro ? (
+              <div className="hidden items-center gap-2.5 text-[11px] text-slate-500 xl:flex">
+                <span>Local WebCodecs H.264 · Space to play</span>
+                <span className="text-slate-300 2xl:hidden">|</span>
+                <span className="flex items-center gap-1.5 text-slate-400 2xl:hidden">
+                  <a
+                    href="/terms"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateLegal('/terms');
+                    }}
+                    className="hover:text-slate-700"
+                  >
+                    Terms
+                  </a>
+                  <span>·</span>
+                  <a
+                    href="/privacy"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateLegal('/privacy');
+                    }}
+                    className="hover:text-slate-700"
+                  >
+                    Privacy
+                  </a>
+                  <span>·</span>
+                  <a
+                    href="/refunds"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateLegal('/refunds');
+                    }}
+                    className="hover:text-slate-700"
+                  >
+                    Refunds
+                  </a>
+                </span>
+              </div>
+            ) : (
+              <div className="hidden items-center gap-2.5 md:flex">
+                <button
+                  type="button"
+                  onClick={onOpenUpgrade}
+                  className="rounded-lg border border-orange-200/80 bg-orange-50/70 px-2.5 py-1 text-[11px] font-medium text-slate-700 transition hover:border-orange-300 hover:bg-orange-50 hover:text-slate-950"
+                >
+                  720p · Watermark ·{' '}
+                  <span className="font-semibold text-orange-700">Go 1080p60 →</span>
+                </button>
+                <span className="hidden items-center gap-1.5 text-[11px] text-slate-400 xl:flex 2xl:hidden">
+                  <a
+                    href="/terms"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateLegal('/terms');
+                    }}
+                    className="hover:text-slate-700"
+                  >
+                    Terms
+                  </a>
+                  <span>·</span>
+                  <a
+                    href="/privacy"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateLegal('/privacy');
+                    }}
+                    className="hover:text-slate-700"
+                  >
+                    Privacy
+                  </a>
+                  <span>·</span>
+                  <a
+                    href="/refunds"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateLegal('/refunds');
+                    }}
+                    className="hover:text-slate-700"
+                  >
+                    Refunds
+                  </a>
+                </span>
+              </div>
+            )}
 
             {isExporting && (
               <button

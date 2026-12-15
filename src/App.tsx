@@ -1,11 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { EditorPanel, type InspectorTab } from './components/EditorPanel';
 import { Header } from './components/Header';
+import { LegalPage, type LegalDocId } from './components/LegalPage';
 import { PreviewStage } from './components/PreviewStage';
 import { UpgradeModal } from './components/UpgradeModal';
 import { INITIAL_STUDIO_STATE, PRESETS } from './data/presets';
 import { trackEvent } from './lib/analytics';
 import {
+  activateLicenseKey,
+  extractCheckoutLicenseKeyFromUrl,
   readProEntitlement,
   saveProEntitlement,
   type ProEntitlement,
@@ -17,7 +20,18 @@ import {
 } from './lib/storage';
 import type { PresetItem, StudioState, TemplateId } from './types/studio';
 
+function resolveLegalDoc(pathname: string): LegalDocId | null {
+  const clean = pathname.replace(/\/+$/, '').toLowerCase();
+  if (clean === '/terms') return 'terms';
+  if (clean === '/privacy') return 'privacy';
+  if (clean === '/refunds') return 'refunds';
+  return null;
+}
+
 export default function App() {
+  const [pathname, setPathname] = useState<string>(() =>
+    typeof window !== 'undefined' ? window.location.pathname : '/'
+  );
   const [initialStudio] = useState(() => loadPersistedStudio());
   const [state, setState] = useState<StudioState>(initialStudio.state);
   const [activePresetId, setActivePresetId] = useState<string | null>(
@@ -26,10 +40,54 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<InspectorTab>('content');
   const [entitlement, setEntitlement] = useState<ProEntitlement>(() => readProEntitlement());
   const [upgradeOpen, setUpgradeOpen] = useState(false);
+  const [prefillLicenseKey, setPrefillLicenseKey] = useState('');
+  const [prefillLicenseError, setPrefillLicenseError] = useState<string | null>(null);
+
+  const navigateTo = useCallback((nextPath: string) => {
+    if (typeof window !== 'undefined' && window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+    setPathname(nextPath);
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => setPathname(window.location.pathname);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Verify license key automatically when returning from Dodo/Polar checkout (?license_key=... or ?key=...)
+  useEffect(() => {
+    const returnedKey = extractCheckoutLicenseKeyFromUrl();
+    if (!returnedKey) return;
+
+    let cancelled = false;
+    activateLicenseKey(returnedKey).then((res) => {
+      if (cancelled) return;
+      if (res.ok && res.entitlement) {
+        setEntitlement(res.entitlement);
+        trackEvent('license_activated', { plan: res.entitlement.plan, source: 'checkout_redirect' });
+      } else {
+        setPrefillLicenseKey(returnedKey);
+        setPrefillLicenseError(res.error || 'Could not verify returned license key.');
+        setUpgradeOpen(true);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     savePersistedStudio(state, activePresetId);
   }, [state, activePresetId]);
+
+  const legalDoc = resolveLegalDoc(pathname);
+  if (legalDoc) {
+    return <LegalPage doc={legalDoc} onNavigate={navigateTo} />;
+  }
 
   const handleSelectTemplate = (template: TemplateId) => {
     setState((prev) => ({ ...prev, template }));
@@ -67,6 +125,7 @@ export default function App() {
   };
 
   const handleOpenUpgrade = () => {
+    setPrefillLicenseError(null);
     setUpgradeOpen(true);
     trackEvent('upgrade_clicked', { template: state.template, isPro: entitlement.isPro });
   };
@@ -107,6 +166,7 @@ export default function App() {
             onChange={setState}
             isPro={entitlement.isPro}
             onOpenUpgrade={handleOpenUpgrade}
+            onNavigateLegal={navigateTo}
           />
         </div>
       </main>
@@ -115,8 +175,11 @@ export default function App() {
         open={upgradeOpen}
         onClose={() => setUpgradeOpen(false)}
         entitlement={entitlement}
+        initialKey={prefillLicenseKey}
+        initialError={prefillLicenseError}
         onActivated={(next) => setEntitlement(next)}
         onRevertFree={handleRevertFree}
+        onNavigateLegal={navigateTo}
       />
     </div>
   );
