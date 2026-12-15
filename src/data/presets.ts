@@ -1,0 +1,177 @@
+import type {
+  BarShowdownConfig,
+  HeadToHeadConfig,
+  PresetItem,
+  StepExplainerConfig,
+  StudioState,
+} from '../types/studio';
+
+export const DEFAULT_BAR_SHOWDOWN: BarShowdownConfig = {
+  kicker: 'TECH SALARIES 2026',
+  title: 'Senior Software Engineer Pay',
+  subtitle: 'Median total annual compensation (USD)',
+  source: 'Source: Aggregated public salary benchmarks',
+  prefix: '$',
+  suffix: 'K',
+  decimals: 0,
+  items: [
+    { id: 'b1', label: 'United States', sublabel: 'Bay Area / NYC', value: 215, highlight: true },
+    { id: 'b2', label: 'Switzerland', sublabel: 'Zurich', value: 168 },
+    { id: 'b3', label: 'Singapore', sublabel: 'Tech Hubs', value: 122 },
+    { id: 'b4', label: 'United Kingdom', sublabel: 'London', value: 114 },
+    { id: 'b5', label: 'India', sublabel: 'Bengaluru (Top Tier)', value: 58 },
+  ],
+};
+
+export const DEFAULT_HEAD_TO_HEAD: HeadToHeadConfig = {
+  kicker: 'BUSINESS MODEL SHOWDOWN',
+  title: 'Solo Micro-SaaS vs. Agency',
+  source: 'Illustrative solo-founder operating benchmarks',
+  leftName: 'Micro-SaaS',
+  leftTag: 'Software Leverage',
+  rightName: 'Service Agency',
+  rightTag: 'Client Retainers',
+  verdict: 'Verdict: Agency wins Month 1 cash; Micro-SaaS wins Year 2 freedom.',
+  metrics: [
+    {
+      id: 'h1',
+      label: 'Gross Margin',
+      leftDisplay: '88%',
+      rightDisplay: '42%',
+      leftScore: 88,
+      rightScore: 42,
+      winner: 'left',
+    },
+    {
+      id: 'h2',
+      label: 'Time to First $1K',
+      leftDisplay: '60 Days',
+      rightDisplay: '7 Days',
+      leftScore: 38,
+      rightScore: 92,
+      winner: 'right',
+    },
+    {
+      id: 'h3',
+      label: 'Hours per $10K/mo',
+      leftDisplay: '15 hrs/wk',
+      rightDisplay: '50 hrs/wk',
+      leftScore: 90,
+      rightScore: 34,
+      winner: 'left',
+    },
+    {
+      id: 'h4',
+      label: 'Asset Exit Multiple',
+      leftDisplay: '4x ARR',
+      rightDisplay: '1.2x Profit',
+      leftScore: 86,
+      rightScore: 30,
+      winner: 'left',
+    },
+  ],
+};
+
+export const DEFAULT_STEP_EXPLAINER: StepExplainerConfig = {
+  kicker: 'SHORT-FORM PLAYBOOK',
+  title: 'How High-Retention Clips Work',
+  subtitle: 'The 4-beat structure behind 1M+ view explainers',
+  source: 'Built with StatReel Studio',
+  footerCallout: 'Save this framework before your next upload',
+  steps: [
+    {
+      id: 's1',
+      badge: '01',
+      heading: 'Visual Contrast in 0.8s',
+      detail: 'Open with a surprising number gap—never a slow logo intro.',
+    },
+    {
+      id: 's2',
+      badge: '02',
+      heading: 'One Metric Per Screen',
+      detail: 'Clutter kills retention. Strip everything except the core delta.',
+    },
+    {
+      id: 's3',
+      badge: '03',
+      heading: 'Smooth Count-Up Pacing',
+      detail: 'Let viewers watch bars race for 2.5 seconds to build anticipation.',
+    },
+    {
+      id: 's4',
+      badge: '04',
+      heading: 'Loopable Final Frame',
+      detail: 'Hold the winner cleanly for 2 seconds so people screenshot or share.',
+    },
+  ],
+};
+
+export const INITIAL_STUDIO_STATE: StudioState = {
+  template: 'bar-showdown',
+  aspectRatio: '9:16',
+  paletteId: 'midnight',
+  motionStyle: 'smooth',
+  customAccent: null,
+  durationSec: 8,
+  barShowdown: DEFAULT_BAR_SHOWDOWN,
+  headToHead: DEFAULT_HEAD_TO_HEAD,
+  stepExplainer: DEFAULT_STEP_EXPLAINER,
+};
+
+export const PRESETS: PresetItem[] = [
+  {
+    id: 'swe-salaries',
+    name: 'Global SWE Salaries',
+    badge: 'Bar Showdown · 9:16',
+    template: 'bar-showdown',
+    aspectRatio: '9:16',
+    paletteId: 'midnight',
+    durationSec: 8,
+    barShowdown: DEFAULT_BAR_SHOWDOWN,
+  },
+  {
+    id: 'ai-revenue',
+    name: 'Top AI Revenue Leaders',
+    badge: 'Bar Showdown · 16:9',
+    template: 'bar-showdown',
+    aspectRatio: '16:9',
+    paletteId: 'emerald',
+    durationSec: 8,
+    barShowdown: {
+      kicker: 'GLOBAL TECH SNAPSHOT',
+      title: 'Annual Cloud & AI Run-Rate',
+      subtitle: 'Estimated annualized revenue ($ Billions)',
+      source: 'Illustrative public earnings snapshot',
+      prefix: '$',
+      suffix: 'B',
+      decimals: 1,
+      items: [
+        { id: 'ai1', label: 'AWS', sublabel: 'Amazon Cloud', value: 118.4, highlight: true },
+        { id: 'ai2', label: 'Azure', sublabel: 'Microsoft Cloud', value: 94.2 },
+        { id: 'ai3', label: 'Google Cloud', sublabel: 'Alphabet', value: 52.8 },
+        { id: 'ai4', label: 'OpenAI', sublabel: 'AI Platform', value: 18.5 },
+        { id: 'ai5', label: 'Anthropic', sublabel: 'AI Platform', value: 8.2 },
+      ],
+    },
+  },
+  {
+    id: 'saas-vs-agency',
+    name: 'Micro-SaaS vs. Agency',
+    badge: 'Head-to-Head · 9:16',
+    template: 'head-to-head',
+    aspectRatio: '9:16',
+    paletteId: 'amber',
+    durationSec: 9,
+    headToHead: DEFAULT_HEAD_TO_HEAD,
+  },
+  {
+    id: 'viral-clip-formula',
+    name: '4-Step Viral Framework',
+    badge: 'Step Explainer · 9:16',
+    template: 'step-explainer',
+    aspectRatio: '9:16',
+    paletteId: 'crimson',
+    durationSec: 9,
+    stepExplainer: DEFAULT_STEP_EXPLAINER,
+  },
+];
