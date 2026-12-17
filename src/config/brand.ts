@@ -7,8 +7,8 @@ export const BRAND = {
   tagline: 'Studio-grade animated comparison & explainer clips in 30 seconds.',
   watermarkPrefix: 'Made with ',
   pricing: {
-    monthlyPrice: '$9/mo',
-    foundingPassPrice: '$19 once',
+    monthlyPrice: '$7/mo',
+    foundingPassPrice: '$12 once',
     monthlyCheckoutUrl: import.meta.env.VITE_PRO_CHECKOUT_URL || '',
     foundingCheckoutUrl: import.meta.env.VITE_PRO_FOUNDING_PASS_URL || '',
   },

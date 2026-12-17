@@ -34,7 +34,7 @@ npm run preview
 ## Going Live & Connecting Payments (Netlify or Vercel)
 1. **Deploy**: Connect this Git repo to **Netlify** (`netlify.toml` included) or **Vercel** (`vercel.json` included) — build command: `npm run build`, publish/output directory: `dist`. Both route `/terms`, `/privacy`, and `/refunds` cleanly while wiring `POST /api/verify-license` to the serverless function.
 2. **Create Product & Enable License Keys**:
-   - **Dodo Payments**: Create a **$19 Founding Pass** product with License Keys enabled, set the return URL to `https://yourdomain.com/?license_key={license_key}`, and set your host's environment variables:
+   - **Dodo Payments**: Create a **$12 Founding Pass** product with License Keys enabled, set the return URL to `https://yourdomain.com/?license_key={license_key}`, and set your host's environment variables:
      - `VITE_PRO_FOUNDING_PASS_URL=<your Dodo checkout URL>`
      - `LICENSE_PROVIDER=dodo`
      - `DODO_ENV=live`
