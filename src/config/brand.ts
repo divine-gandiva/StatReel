@@ -2,8 +2,8 @@ import type { PaletteId, ThemePalette } from '../types/studio';
 
 export const BRAND = {
   name: import.meta.env.VITE_APP_NAME || 'StatReel',
-  domain: import.meta.env.VITE_APP_DOMAIN || 'statreel.app',
-  supportEmail: import.meta.env.VITE_SUPPORT_EMAIL || 'support@statreel.app',
+  domain: import.meta.env.VITE_APP_DOMAIN || 'statreel.yuktibox.com',
+  supportEmail: import.meta.env.VITE_SUPPORT_EMAIL || 'support@yuktibox.com',
   tagline: 'Studio-grade animated comparison & explainer clips in 30 seconds.',
   watermarkPrefix: 'Made with ',
   pricing: {
