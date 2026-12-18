@@ -31,16 +31,11 @@ npm run build
 npm run preview
 ```
 
-## Going Live & Connecting Payments (Netlify or Vercel)
-1. **Deploy**: Connect this Git repo to **Netlify** (`netlify.toml` included) or **Vercel** (`vercel.json` included) — build command: `npm run build`, publish/output directory: `dist`. Both route `/terms`, `/privacy`, and `/refunds` cleanly while wiring `POST /api/verify-license` to the serverless function.
-2. **Create Product & Enable License Keys**:
-   - **Dodo Payments**: Create a **$12 Founding Pass** product with License Keys enabled, set the return URL to `https://yourdomain.com/?license_key={license_key}`, and set your host's environment variables:
-     - `VITE_PRO_FOUNDING_PASS_URL=<your Dodo checkout URL>`
-     - `LICENSE_PROVIDER=dodo`
-     - `DODO_ENV=live`
-   - **Polar.sh**: Create your product with License Keys enabled, set the return URL to `https://yourdomain.com/?key={license_key}`, and set your host's environment variables:
-     - `VITE_PRO_FOUNDING_PASS_URL=<your Polar checkout URL>`
-     - `LICENSE_PROVIDER=polar`
-     - `POLAR_ORGANIZATION_ID=<your Polar org UUID>`
-     - `POLAR_ENV=live`
-3. **Optional Support & Analytics**: Set `VITE_SUPPORT_EMAIL`, `VITE_PLAUSIBLE_DOMAIN`, or `VITE_POSTHOG_KEY` in Netlify Site Configuration or Vercel Project Settings.
+## Going Live & Connecting Payments (Cloudflare Workers, Netlify, or Vercel)
+1. **Deploy**: Connect this Git repo to **Cloudflare Workers** (`wrangler.jsonc` + `worker/index.js` included — build command: `npm run build`, deploy command: `npx wrangler deploy`), **Netlify** (`netlify.toml`), or **Vercel** (`vercel.json`). All three serve `dist/` with SPA routing for `/terms`, `/privacy`, and `/refunds` while wiring `POST /api/verify-license` to the serverless handler.
+2. **Environment Variables on Cloudflare Workers**:
+   - **Settings → Build → Build variables and secrets** (for Vite build-time values): `VITE_APP_DOMAIN`, `VITE_SUPPORT_EMAIL`, `VITE_PRO_FOUNDING_PASS_URL`, optional `VITE_PRO_CHECKOUT_URL`, optional `VITE_PLAUSIBLE_DOMAIN` / `VITE_POSTHOG_KEY`.
+   - **Settings → Variables and Secrets** (for Worker runtime): `LICENSE_PROVIDER` (`dodo` or `polar`), `DODO_ENV=live` (or `POLAR_ORGANIZATION_ID` + `POLAR_ENV=live`), and optional secret `STATIC_PRO_KEYS`.
+3. **Create Product & Enable License Keys**:
+   - **Dodo Payments**: Create a **$12 Founding Pass** product with License Keys enabled and set the return URL to `https://yourdomain.com/?license_key={license_key}`.
+   - **Polar.sh**: Create your product with License Keys enabled and set the return URL to `https://yourdomain.com/?key={license_key}`.
