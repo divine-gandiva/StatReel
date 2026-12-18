@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YuktiBox — Focused, Browser-Native Web Tools</title>
+    <meta
+      name="description"
+      content="YuktiBox is an independent web tools studio building fast, browser-native apps including StatReel for animated stat and comparison MP4 clips."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0F172A" />
+    <link rel="canonical" href="https://yuktibox.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yuktibox.com/" />
+    <meta property="og:site_name" content="YuktiBox" />
+    <meta property="og:title" content="YuktiBox — Focused, Browser-Native Web Tools" />
+    <meta
+      property="og:description"
+      content="Independent web tools studio building fast, zero-bloat browser apps — home of StatReel."
+    />
+    <meta property="og:image" content="https://statreel.yuktibox.com/og-image.png" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="YuktiBox — Focused, Browser-Native Web Tools" />
+    <meta
+      name="twitter:description"
+      content="Independent web tools studio building fast, zero-bloat browser apps — home of StatReel."
+    />
+    <meta name="twitter:image" content="https://statreel.yuktibox.com/og-image.png" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "YuktiBox",
+        "url": "https://yuktibox.com/",
+        "email": "support@yuktibox.com",
+        "description": "Independent web tools studio building fast, browser-native utilities for creators and learners.",
+        "makesOffer": {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "SoftwareApplication",
+            "name": "StatReel",
+            "url": "https://statreel.yuktibox.com/"
+          }
+        }
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --subtle: #64748b;
+        --border: #e2e8f0;
+        --accent: #ea580c;
+        --accent-hover: #c2410c;
+        --accent-soft: #fff7ed;
+      }
+      body {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        background-color: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+      .wrap {
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--ink);
+        font-weight: 800;
+        font-size: 17px;
+        letter-spacing: -0.02em;
+      }
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        display: block;
+      }
+      .nav-link {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+        text-decoration: none;
+        padding: 7px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+      }
+      .nav-link:hover {
+        border-color: #cbd5e1;
+        color: var(--ink);
+        background: var(--surface);
+      }
+
+      main { flex: 1; padding: 56px 0 72px; }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border: 1px solid #fed7aa;
+        padding: 4px 12px;
+        border-radius: 999px;
+        margin-bottom: 18px;
+      }
+      .eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 48px);
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        font-weight: 800;
+        color: var(--ink);
+        max-width: 680px;
+      }
+      .lead {
+        margin-top: 16px;
+        font-size: 16px;
+        color: var(--muted);
+        max-width: 580px;
+      }
+
+      .section-label {
+        margin-top: 48px;
+        margin-bottom: 16px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--subtle);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+      }
+      .card-live:hover {
+        border-color: #cbd5e1;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
+        transform: translateY(-2px);
+      }
+      .card-muted {
+        background: #f1f5f9;
+        border-style: dashed;
+      }
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .app-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .app-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: #0f172a;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .card h2 {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+      .domain-tag {
+        font-size: 12px;
+        color: var(--subtle);
+        margin-top: 2px;
+      }
+      .badge {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .badge-live {
+        background: #ecfdf5;
+        color: #047857;
+        border: 1px solid #a7f3d0;
+      }
+      .badge-soon {
+        background: #ffffff;
+        color: var(--subtle);
+        border: 1px solid var(--border);
+      }
+      .card p {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pill {
+        font-size: 11px;
+        font-weight: 600;
+        color: #334155;
+        background: #f1f5f9;
+        border: 1px solid var(--border);
+        padding: 4px 9px;
+        border-radius: 7px;
+      }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 11px 18px;
+        border-radius: 11px;
+        transition: background 0.15s ease;
+        width: fit-content;
+      }
+      .cta:hover { background: var(--accent-hover); }
+
+      footer {
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        padding: 22px 0;
+        font-size: 13px;
+        color: var(--subtle);
+      }
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .footer-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="https://yuktibox.com/">
+          <img class="brand-mark" src="/favicon.svg" alt="YuktiBox logo" width="30" height="30" />
+          <span>YuktiBox</span>
+        </a>
+        <a class="nav-link mono" href="mailto:support@yuktibox.com">support@yuktibox.com</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <div class="eyebrow mono">
+          <span class="eyebrow-dot"></span>
+          <span>INDEPENDENT WEB STUDIO</span>
+        </div>
+        <h1>Small, focused web tools built to work right in your browser.</h1>
+        <p class="lead">
+          YuktiBox builds fast, zero-bloat interactive tools for creators, students, and builders — no heavy installs, no forced accounts, and crisp output from day one.
+        </p>
+
+        <div class="section-label mono">Tools &amp; Apps</div>
+
+        <section class="grid" aria-label="YuktiBox apps">
+          <!-- StatReel -->
+          <article class="card card-live">
+            <div>
+              <div class="card-top">
+                <div class="app-title">
+                  <div class="app-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+                      <rect x="10" y="34" width="11" height="20" rx="3" fill="#FFFFFF" fill-opacity="0.45"/>
+                      <rect x="26" y="22" width="11" height="32" rx="3" fill="#FFFFFF" fill-opacity="0.88"/>
+                      <rect x="42" y="10" width="11" height="44" rx="3" fill="#EA580C"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h2>StatReel</h2>
+                    <div class="domain-tag mono">statreel.yuktibox.com</div>
+                  </div>
+                </div>
+                <span class="badge badge-live mono">Live</span>
+              </div>
+
+              <p style="margin-top: 16px;">
+                Turn raw stats into animated bar showdowns, head-to-head VS cards, and kinetic step explainers in 30 seconds. Exports crisp 9:16 and 16:9 H.264 MP4 clips locally using WebCodecs.
+              </p>
+
+              <div class="pills mono" style="margin-top: 16px;">
+                <span class="pill">Zero Signup</span>
+                <span class="pill">Local MP4 Export</span>
+                <span class="pill">1080p60 Pro</span>
+              </div>
+            </div>
+
+            <a class="cta" href="https://statreel.yuktibox.com/">
+              <span>Open StatReel Studio</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Future Studio Tools -->
+          <article class="card card-muted">
+            <div>
+              <div class="card-top">
+                <div>
+                  <h2>More YuktiBox Tools</h2>
+                  <div class="domain-tag mono">*.yuktibox.com</div>
+                </div>
+                <span class="badge badge-soon mono">In Progress</span>
+              </div>
+              <p style="margin-top: 16px;">
+                New focused web utilities — including fast mobile-first exam revision decks, interactive math visualizers, and creator micro-tools — are being built and rolled out on dedicated subdomains.
+              </p>
+            </div>
+            <div class="pills mono">
+              <span class="pill">Exam Revision</span>
+              <span class="pill">Visual Math</span>
+              <span class="pill">Creator Utilities</span>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>&copy; 2026 YuktiBox · Built for speed</span>
+        <nav class="footer-links" aria-label="Studio links">
+          <a href="https://statreel.yuktibox.com/">StatReel</a>
+          <a href="https://statreel.yuktibox.com/terms">Terms</a>
+          <a href="https://statreel.yuktibox.com/privacy">Privacy</a>
+          <a href="https://statreel.yuktibox.com/refunds">Refunds</a>
+          <a href="mailto:support@yuktibox.com">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

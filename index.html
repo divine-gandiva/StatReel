@@ -3,23 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>StatReel — Animated Stat &amp; Comparison Clip Studio</title>
+    <title>StatReel by YuktiBox — Animated Stat &amp; Comparison Clip Studio</title>
     <meta
       name="description"
-      content="Turn raw stats into studio-grade animated bar charts, head-to-head VS duels, and kinetic step explainers in 30 seconds. 100% browser-native MP4 export."
+      content="Turn raw stats into studio-grade animated bar charts, head-to-head VS duels, and kinetic step explainers in 30 seconds. 100% browser-native MP4 export with no signup."
     />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0F172A" />
+    <link rel="canonical" href="https://statreel.yuktibox.com/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="StatReel" />
+    <meta property="og:url" content="https://statreel.yuktibox.com/" />
+    <meta property="og:site_name" content="StatReel by YuktiBox" />
     <meta property="og:title" content="StatReel — Animated Stat &amp; Comparison Clip Studio" />
     <meta
       property="og:description"
       content="Create animated bar showdowns, head-to-head stat cards, and step explainers in 30 seconds. Exports crisp 9:16 &amp; 16:9 MP4 clips locally in your browser."
     />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image" content="https://statreel.yuktibox.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
@@ -30,7 +33,40 @@
       name="twitter:description"
       content="Create animated bar showdowns, VS duels, and step explainers in 30 seconds — 100% browser-native MP4 export."
     />
-    <meta name="twitter:image" content="/og-image.png" />
+    <meta name="twitter:image" content="https://statreel.yuktibox.com/og-image.png" />
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "StatReel",
+        "alternateName": "StatReel by YuktiBox",
+        "url": "https://statreel.yuktibox.com/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web Browser",
+        "description": "Browser-native animated bar chart, head-to-head stat card, and kinetic step explainer video studio with local WebCodecs MP4 export.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "name": "Free Tier (720p/30fps MP4)"
+          },
+          {
+            "@type": "Offer",
+            "price": "12",
+            "priceCurrency": "USD",
+            "name": "Founding Pass (1080p/60fps Clean MP4)"
+          }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "YuktiBox",
+          "url": "https://yuktibox.com/"
+        }
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,6 +77,13 @@
   </head>
   <body class="bg-white text-slate-950 antialiased selection:bg-orange-500/15 selection:text-orange-950">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:680px;margin:48px auto;padding:0 20px;font-family:system-ui,sans-serif;color:#0f172a;">
+        <h1>StatReel — Animated Stat &amp; Comparison Clip Studio</h1>
+        <p>Create animated bar showdowns, head-to-head VS cards, and step explainers directly in your browser and export crisp 9:16 or 16:9 H.264 MP4 clips locally with WebCodecs.</p>
+        <p>Part of <a href="https://yuktibox.com/">YuktiBox</a>. Please enable JavaScript to launch the studio.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
